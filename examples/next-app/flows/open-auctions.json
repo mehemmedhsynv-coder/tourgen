@@ -1,0 +1,11 @@
+{
+  "id": "open-auctions",
+  "name": "Hərraclar bölməsinə keç",
+  "description": "Menyudan bölməyə keçid (səhifələr arası)",
+  "steps": [
+    { "page": "/auctions", "target": "[data-tour='nav-auctions']", "action": "navigate", "text": "Sol menyudan “Hərraclar” bölməsini açın" },
+    { "target": "[data-tour='tab-completed']", "action": "click", "text": "Bitmiş hərraclar bu tabdadır" },
+    { "page": "/", "action": "navigate", "text": "İndi ana səhifəyə qayıdaq" },
+    { "action": "info", "text": "Bələdçi səhifələr arasında davam edir." }
+  ]
+}

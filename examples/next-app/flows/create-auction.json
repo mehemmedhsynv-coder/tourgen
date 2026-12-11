@@ -1,0 +1,14 @@
+{
+  "id": "create-auction",
+  "name": "Yeni hərrac yarat",
+  "description": "Forma ilə yeni hərrac əlavə etmək",
+  "startPage": "/auctions",
+  "steps": [
+    { "target": "[data-tour='create-auction']", "action": "click", "text": "“Yeni hərrac” düyməsini basın" },
+    { "target": ".ant-modal [data-tour='create-title']", "action": "input", "text": "Lotun adını yazın" },
+    { "target": ".ant-modal [data-tour='create-type']", "action": "select", "text": "Hərracın növünü seçin" },
+    { "target": ".ant-modal [data-tour='create-price']", "action": "input", "text": "Başlanğıc qiyməti yazın" },
+    { "target": ".ant-modal [data-tour='create-submit']", "action": "click", "text": "“Yarat” düyməsini basın" },
+    { "action": "info", "text": "Hərrac yaradıldı. Siyahıda “Aktiv” tabında görünəcək." }
+  ]
+}

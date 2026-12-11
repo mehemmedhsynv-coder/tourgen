@@ -1,0 +1,17 @@
+{
+  "id": "cancel-result",
+  "name": "Nəticəni ləğv et",
+  "description": "Tamamlanmış hərracın nəticəsini məhkəmə qərarı ilə ləğv etmək",
+  "startPage": "/auctions",
+  "steps": [
+    { "target": "[data-tour='tab-completed']", "action": "click", "text": "“Tamamlanmış” tabını açın" },
+    { "target": "[data-tour='row-menu']", "action": "click", "nth": 0, "text": "Birinci hərracın menyusunu açın" },
+    { "target": ".ant-dropdown [data-tour='menu-cancel']", "action": "click", "text": "“Nəticəni ləğv et” seçin" },
+    { "target": ".ant-modal [data-tour='reason']", "action": "input", "text": "Ləğv səbəbini yazın, məsələn qərarın nömrəsini" },
+    { "target": ".ant-modal [data-tour='court']", "action": "select", "text": "Qərarı verən məhkəməni seçin" },
+    { "target": ".ant-modal [data-tour='court-file']", "action": "upload", "text": "Məhkəmə qərarının PDF faylını yükləyin" },
+    { "target": ".ant-modal [data-tour='confirm']", "action": "click", "text": "“Təsdiqlə” düyməsini basın" },
+    { "page": "/auctions/[id]", "action": "navigate", "text": "Hərracın səhifəsi açılır" },
+    { "target": "[data-tour='detail-info']", "action": "info", "title": "Hazırdır", "text": "Qalib sahəsində ləğv qeydi görünür." }
+  ]
+}
