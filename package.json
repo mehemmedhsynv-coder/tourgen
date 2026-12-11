@@ -40,6 +40,7 @@
   "scripts": {
     "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsup",
     "dev": "tsup --watch",
+    "play": "npm run dev -w tourgen-playground",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",

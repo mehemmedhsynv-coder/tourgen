@@ -185,6 +185,15 @@ npm test           # vitest only
 npm run build      # dist/ (ESM + CJS + d.ts)
 ```
 
+### Playground (quickest way to try it)
+
+```bash
+npm install
+npm run play                     # http://localhost:5180
+```
+
+[examples/playground](examples/playground) is a single Vite + React page with a button, input, select, file upload, modal, a table (for `nth`) and a second page. It has ready flows for every action type and a JSON editor: edit the flows, press "Tətbiq et", and they update in the panel immediately (validation errors are shown below the editor). It imports tourgen straight from `src/`, so no build is needed and changes to the package show up at once.
+
 ### Example app
 
 [examples/next-app](examples/next-app) is a Next 14 + antd app with a modal, form, table, Select, Upload and a two-page flow.

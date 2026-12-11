@@ -27,7 +27,10 @@ export type AllowCheck = (path: readonly EventTarget[], event: Event) => boolean
 export function installClickGuard(isAllowed: AllowCheck): () => void {
   const onPointer = (event: Event): void => {
     if (isAllowed(event.composedPath(), event)) return;
-    event.preventDefault();
+    // touchstart-da preventDefault telefonda səhifənin scroll-unu dayandırır.
+    // Tətbiqə çatmaması üçün yalnız yayılmanı kəsirik; toxunuşun klikə
+    // çevrilməsini onsuz da pointerdown/touchend/click bloklayır.
+    if (event.type !== 'touchstart') event.preventDefault();
     event.stopPropagation();
     event.stopImmediatePropagation();
   };
@@ -38,7 +41,7 @@ export function installClickGuard(isAllowed: AllowCheck): () => void {
   };
 
   for (const type of POINTER_EVENTS) {
-    window.addEventListener(type, onPointer, { capture: true, passive: false });
+    window.addEventListener(type, onPointer, { capture: true, passive: type === 'touchstart' });
   }
   window.addEventListener('keydown', onKey, { capture: true });
 

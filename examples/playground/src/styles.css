@@ -1,0 +1,62 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font: 15px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #1f2328;
+  background: #f4f5f7;
+}
+header {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; gap: 24px;
+  padding: 12px 24px; background: #1f2937; color: #fff;
+}
+nav { display: flex; gap: 8px; }
+nav a { color: #cbd5e1; text-decoration: none; padding: 4px 10px; border-radius: 6px; }
+nav a.active, nav a:hover { color: #fff; background: #374151; }
+main { max-width: 860px; margin: 24px auto; padding: 0 16px 120px; display: grid; gap: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 16px 20px; }
+.card h2 { margin: 0 0 12px; font-size: 17px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.grid label { display: grid; gap: 4px; font-size: 13px; color: #57606a; }
+input, select, textarea { font: inherit; padding: 6px 8px; border: 1px solid #d0d7de; border-radius: 6px; }
+.upload { display: block; padding: 4px; border: 1px dashed #d0d7de; border-radius: 6px; }
+.upload input { border: 0; padding: 0; max-width: 100%; }
+button {
+  font: inherit; cursor: pointer; padding: 6px 14px;
+  border: 1px solid #2563eb; border-radius: 6px; background: #2563eb; color: #fff;
+}
+button[aria-pressed='true'] { background: #16a34a; border-color: #16a34a; }
+button.link { background: none; border-color: transparent; color: #2563eb; }
+.state { margin: 12px 0 0; font-size: 13px; color: #57606a; }
+.muted { color: #6b7280; }
+.notes { margin: 12px 0 0; padding-left: 20px; }
+table { border-collapse: collapse; width: 100%; }
+td { padding: 6px 8px; border-bottom: 1px solid #f0f0f0; }
+td:last-child { text-align: right; }
+
+.scroll-box { height: 180px; overflow: auto; margin: 0; padding: 4px 4px 4px 36px; border: 1px solid #e5e7eb; border-radius: 6px; }
+.scroll-box li { padding: 2px 0; }
+
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 100;
+  display: grid; place-items: center; background: rgb(0 0 0 / 0.4);
+  animation: fade 0.2s ease-out;
+}
+.modal {
+  width: min(420px, 92vw); padding: 20px; border-radius: 10px; background: #fff;
+  display: grid; gap: 12px;
+  /* Animasiya qəsdəndir: tourgen elementi animasiya bitəndən sonra işıqlandırmalıdır. */
+  animation: pop 0.3s ease-out;
+}
+.modal h3 { margin: 0; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+@keyframes fade { from { opacity: 0; } }
+@keyframes pop { from { opacity: 0; transform: translateY(40px) scale(0.9); } }
+
+.editor { width: 100%; min-height: 320px; font: 12px/1.45 ui-monospace, Consolas, monospace; }
+.editor-actions { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.ok { color: #16a34a; font-size: 13px; }
+.errors {
+  margin: 12px 0 0; padding: 10px; white-space: pre-wrap; font-size: 12px;
+  color: #b91c1c; background: #fef2f2; border: 1px solid #fecaca; border-radius: 6px;
+}

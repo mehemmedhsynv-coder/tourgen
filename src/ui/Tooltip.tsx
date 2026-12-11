@@ -41,7 +41,8 @@ export function Tooltip({ anchor, warn = false, children }: TooltipProps) {
     void computePosition(virtualElement(anchor), el, {
       strategy: 'fixed',
       placement: 'bottom',
-      middleware: [offset(10), flip({ padding: 8 }), shift({ padding: 8 })],
+      // crossAxis: element ekrandan çıxanda da tooltip (və düymələri) ekranın kənarında görünür qalır.
+      middleware: [offset(10), flip({ padding: 8 }), shift({ padding: 8, crossAxis: true })],
     }).then(({ x, y, placement }) => {
       if (cancelled) return;
       el.style.left = `${x}px`;

@@ -92,6 +92,25 @@ describe('installClickGuard', () => {
     expect(spy).toHaveBeenCalledTimes(1);
     remove();
   });
+
+  it('qaranlıq sahədə touchstart tətbiqə çatmır, amma scroll-u bloklamır', () => {
+    document.body.innerHTML = `<div id="bg">bg</div><button id="t">t</button>`;
+    const bg = document.getElementById('bg') as HTMLElement;
+    const t = document.getElementById('t') as HTMLElement;
+    const spy = vi.fn();
+    bg.addEventListener('touchstart', spy);
+    const remove = installClickGuard((path) => pathContains(path, t));
+
+    const touch = new Event('touchstart', { bubbles: true, cancelable: true });
+    bg.dispatchEvent(touch);
+    expect(spy).not.toHaveBeenCalled();
+    expect(touch.defaultPrevented).toBe(false);
+
+    const end = new Event('touchend', { bubbles: true, cancelable: true });
+    bg.dispatchEvent(end);
+    expect(end.defaultPrevented).toBe(true);
+    remove();
+  });
 });
 
 describe('watchCompletion (click)', () => {
